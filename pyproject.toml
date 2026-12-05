@@ -1,0 +1,26 @@
+[project]
+name = "mlflow-lab"
+version = "0.1.0"
+description = "Add your description here"
+readme = "README.md"
+authors = [
+    { name = "mohamed khater", email = "mohamed.khater03@eng-st.cu.edu.eg" }
+]
+requires-python = ">=3.12"
+dependencies = [
+    "bentoml==1.4.40",
+    "mlflow==3.18.0",
+    "pandas>=3.1.2",
+    "pytest>=9.2.0",
+    "python-dotenv>=1.2.4",
+    "ruff>=0.17.6",
+    "scikit-learn>=1.9.1",
+]
+
+[project.scripts]
+mlflow-lab = "mlflow_lab:main"
+mlflow-train = "mlflow_lab.train:main"
+
+[build-system]
+requires = ["uv_build>=0.13.1,<0.14.0"]
+build-backend = "uv_build"

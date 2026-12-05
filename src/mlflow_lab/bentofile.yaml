@@ -1,0 +1,11 @@
+service: "service:IrisService"
+include:
+  - "service.py"
+python:
+  packages:
+    - mlflow==3.18.0
+    - scikit-learn==1.9.1
+    - pandas
+    - pydantic
+docker:
+  python_version: "3.12"

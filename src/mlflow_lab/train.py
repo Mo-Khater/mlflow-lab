@@ -1,11 +1,9 @@
 import os
 from pathlib import Path
 
-import mlflow
 import mlflow.sklearn
 import pandas as pd
 from dotenv import load_dotenv
-from mlflow import MlflowClient
 from mlflow.exceptions import MlflowException
 from mlflow.models import infer_signature
 from sklearn.ensemble import RandomForestClassifier
@@ -17,6 +15,9 @@ from sklearn.pipeline import make_pipeline
 from sklearn.preprocessing import StandardScaler
 from sklearn.svm import SVC
 from sklearn.tree import DecisionTreeClassifier
+
+import mlflow
+from mlflow import MlflowClient
 
 PROJECT_ROOT = Path(__file__).resolve().parents[2]
 MODEL_NAME = "iris-classifier"

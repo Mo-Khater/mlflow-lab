@@ -9,3 +9,8 @@ wheels/
 # Virtual environments
 .venv
 .vscode/
+releases/
+.env
+airflow/passwords.json
+bentoml_store/
+*.bento

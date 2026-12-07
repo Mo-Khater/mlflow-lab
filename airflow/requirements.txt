@@ -1,0 +1,4 @@
+mlflow==3.18.0
+scikit-learn==1.9.1
+pandas
+bentoml==1.4.40

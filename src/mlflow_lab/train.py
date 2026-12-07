@@ -1,9 +1,11 @@
 import os
 from pathlib import Path
 
+import mlflow
 import mlflow.sklearn
 import pandas as pd
 from dotenv import load_dotenv
+from mlflow import MlflowClient
 from mlflow.exceptions import MlflowException
 from mlflow.models import infer_signature
 from sklearn.discriminant_analysis import LinearDiscriminantAnalysis
@@ -17,12 +19,9 @@ from sklearn.preprocessing import StandardScaler
 from sklearn.svm import SVC
 from sklearn.tree import DecisionTreeClassifier
 
-import mlflow
-from mlflow import MlflowClient
-
 PROJECT_ROOT = Path(__file__).resolve().parents[2]
 MODEL_NAME = "iris-classifier"
-METRIC = "test_accuracy"      # what "best" means
+METRIC = "cv_f1_macro"      # what "best" means
 MIN_IMPROVEMENT = 0.0       # e.g. 0.01 = must beat champion by 1 point
 load_dotenv(PROJECT_ROOT / ".env") 
 TRACKING_URI = os.getenv("MLFLOW_TRACKING_URI", "http://localhost:5000")

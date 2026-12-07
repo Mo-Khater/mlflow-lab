@@ -1,0 +1,16 @@
+repos:
+  # lint with the same ruff version as CI (uv.lock has 0.17.6)
+  - repo: https://github.com/astral-sh/ruff-pre-commit
+    rev: v0.17.6
+    hooks:
+      - id: ruff-check
+        args: [--fix]
+
+  # refuse to commit secret files — the .env mistake can't happen again
+  - repo: local
+    hooks:
+      - id: no-secret-files
+        name: block .env / passwords.json
+        entry: "Secret file staged: remove it with 'git rm --cached <file>'"
+        language: fail
+        files: '(^|/)(\.env|passwords\.json)$'
